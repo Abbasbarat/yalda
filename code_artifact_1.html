@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شب یلدا مبارک | ویدیو یلدا و فال حافظ</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Vazirmatn (UI) & Amiri (Poetry) & Lalezar (Display) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Lalezar&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'system-ui', 'sans-serif'],
+            poetry: ['Amiri', 'serif'],
+            display: ['Lalezar', 'Vazirmatn', 'sans-serif'],
+          },
+          colors: {
+            yalda: {
+              night: '#0B0D1A',
+              crimson: '#3A0814',
+              ruby: '#C81D3B',
+              gold: '#F5C542',
+              goldLight: '#FDE68A',
+              emerald: '#10B981',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* پس‌زمینه گرادیانت عمیق شب یلدا */
+    body {
+      background: radial-gradient(circle at 20% 15%, #4a0a1b 0%, #1d0610 42%, #0b0d1a 100%);
+      min-height: 100vh;
+      color: #f8fafc;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* کارت‌های شیشه‌ای (Glassmorphism) */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(245, 197, 66, 0.22);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-card-hover {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .glass-card-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(245, 197, 66, 0.6);
+      box-shadow: 0 18px 45px rgba(200, 29, 59, 0.25), 0 0 24px rgba(245, 197, 66, 0.15);
+    }
+
+    .glass-card-hover:active {
+      transform: scale(0.98);
+    }
+
+    /* دکمه طلایی درخشان */
+    .gold-btn {
+      background: linear-gradient(135deg, #f5c542 0%, #d99b1e 50%, #f5c542 100%);
+      background-size: 200% auto;
+      color: #1c080d;
+      box-shadow: 0 8px 28px rgba(245, 197, 66, 0.35);
+      transition: all 0.3s ease;
+    }
+
+    .gold-btn:hover {
+      background-position: right center;
+      box-shadow: 0 10px 35px rgba(245, 197, 66, 0.55);
+      transform: translateY(-2px);
+    }
+
+    .gold-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* انیمیشن ستاره‌های شناور */
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.85); }
+      50% { opacity: 0.95; transform: scale(1.2); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(3deg); }
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes shuffleGlow {
+      0% { transform: scale(0.95) rotate(-2deg); opacity: 0.7; }
+      50% { transform: scale(1.06) rotate(2deg); opacity: 1; }
+      100% { transform: scale(0.95) rotate(-2deg); opacity: 0.7; }
+    }
+
+    .star {
+      position: fixed;
+      border-radius: 9999px;
+      background: #fde68a;
+      pointer-events: none;
+      animation: twinkle var(--dur, 4s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+      box-shadow: 0 0 8px rgba(245, 197, 66, 0.8);
+    }
+
+    .animate-float {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    .view-enter {
+      animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .shuffling-pulse {
+      animation: shuffleGlow 0.35s ease-in-out infinite;
+    }
+
+    /* طرح اسلیمی/هندسی ظریف در پس‌زمینه */
+    .persian-pattern {
+      background-image: radial-gradient(rgba(245, 197, 66, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* اسکرول‌بار سفارشی */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(11, 13, 26, 0.6);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(245, 197, 66, 0.35);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-yalda-gold selection:text-yalda-night persian-pattern">
+
+  <!-- لایه ستاره‌های شناور پس‌زمینه -->
+  <div id="stars-container" class="fixed inset-0 overflow-hidden pointer-events-none z-0" aria-hidden="true"></div>
+
+  <!-- نقش انار و ستاره تزئینی بالا و پایین -->
+  <div class="fixed top-0 left-0 w-48 h-48 opacity-15 pointer-events-none z-0 -translate-x-10 -translate-y-10" aria-hidden="true">
+    <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="100" r="80" stroke="#F5C542" stroke-width="1.5" stroke-dasharray="6 6" />
+      <path d="M100 25L118 82L175 100L118 118L100 175L82 118L25 100L82 82L100 25Z" stroke="#F5C542" stroke-width="1.5" fill="rgba(200,29,59,0.25)" />
+    </svg>
+  </div>
+  <div class="fixed bottom-0 right-0 w-56 h-56 opacity-15 pointer-events-none z-0 translate-x-12 translate-y-12" aria-hidden="true">
+    <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="100" r="85" stroke="#F5C542" stroke-width="1.5" stroke-dasharray="4 8" />
+      <circle cx="100" cy="100" r="55" stroke="#C81D3B" stroke-width="2" />
+    </svg>
+  </div>
+
+  <!-- کانتینر اصلی -->
+  <main class="relative z-10 min-h-screen flex flex-col items-center justify-between px-4 py-6 sm:py-10 max-w-2xl mx-auto">
+
+    <!-- ==================== صفحه اصلی (HOME) ==================== -->
+    <section id="view-home" class="w-full flex-1 flex flex-col justify-center view-enter">
+      <!-- هدر یلدایی -->
+      <header class="text-center mb-8 sm:mb-10">
+        <!-- آیکون انار طلایی -->
+        <div class="inline-flex items-center justify-center w-20 h-20 rounded-full glass-card mb-4 animate-float">
+          <svg class="w-11 h-11" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M26 14L32 8L38 14L35 19H29L26 14Z" fill="#F5C542" />
+            <circle cx="32" cy="37" r="19" fill="url(#pomegranateGrad)" stroke="#F5C542" stroke-width="2" />
+            <path d="M23 32C25 27 30 25 34 26" stroke="#FDE68A" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+            <circle cx="38" cy="39" r="2.2" fill="#FDE68A" />
+            <circle cx="32" cy="43" r="2.2" fill="#FDE68A" />
+            <circle cx="27" cy="38" r="2.2" fill="#FDE68A" />
+            <defs>
+              <radialGradient id="pomegranateGrad" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(26 30) rotate(50) scale(28)">
+                <stop stop-color="#E11D48" />
+                <stop offset="1" stop-color="#7F0D24" />
+              </radialGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-5xl text-transparent bg-clip-text bg-gradient-to-l from-yalda-goldLight via-yalda-gold to-amber-400 tracking-wide drop-shadow-sm mb-3">
+          یلداتون مبارک 🍉✨
+        </h1>
+        <p class="text-rose-100/85 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
+          بلندترین شب سال، همراه با حافظ و خاطره؛ یکی از گزینه‌های زیر را انتخاب کنید:
+        </p>
+      </header>
+
+      <!-- دو کارت اصلی انتخاب -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 w-full">
+
+        <!-- گزینه ۱: ویدیو یلدا -->
+        <button
+          type="button"
+          onclick="navigateTo('video')"
+          class="group glass-card glass-card-hover rounded-3xl p-6 sm:p-7 text-right flex flex-col items-start justify-between min-h-[195px] cursor-pointer focus:outline-none focus:ring-2 focus:ring-yalda-gold"
+        >
+          <div class="w-full flex items-center justify-between mb-5">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-yalda-ruby to-rose-900 border border-yalda-gold/40 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+              <!-- آیکون پخش ویدیو -->
+              <svg class="w-7 h-7 text-yalda-goldLight" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5.14v14l11-7-11-7z" />
+              </svg>
+            </div>
+            <span class="text-xs font-medium px-3 py-1 rounded-full bg-yalda-ruby/30 text-rose-200 border border-rose-400/25">
+              پخش ویژه
+            </span>
+          </div>
+
+          <div>
+            <h2 class="text-2xl font-bold text-white mb-1.5 group-hover:text-yalda-gold transition-colors">
+              ویدیو یلدا
+            </h2>
+            <p class="text-sm text-rose-100/75 leading-relaxed">
+              تماشای ویدیوی ویژه شب یلدا
+            </p>
+          </div>
+
+          <div class="mt-5 flex items-center gap-1.5 text-xs font-semibold text-yalda-gold">
+            <span>شروع تماشا</span>
+            <svg class="w-4 h-4 transform group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </div>
+        </button>
+
+        <!-- گزینه ۲: فال حافظ -->
+        <button
+          type="button"
+          onclick="navigateTo('hafez')"
+          class="group glass-card glass-card-hover rounded-3xl p-6 sm:p-7 text-right flex flex-col items-start justify-between min-h-[195px] cursor-pointer focus:outline-none focus:ring-2 focus:ring-yalda-gold"
+        >
+          <div class="w-full flex items-center justify-between mb-5">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500/90 to-amber-700 border border-yalda-goldLight/50 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+              <!-- آیکون کتاب و ستاره -->
+              <svg class="w-7 h-7 text-yalda-night" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+            </div>
+            <span class="text-xs font-medium px-3 py-1 rounded-full bg-yalda-gold/20 text-yalda-goldLight border border-yalda-gold/30">
+              دیوان حافظ
+            </span>
+          </div>
+
+          <div>
+            <h2 class="text-2xl font-bold text-white mb-1.5 group-hover:text-yalda-gold transition-colors">
+              فال حافظ
+            </h2>
+            <p class="text-sm text-rose-100/75 leading-relaxed">
+              نیت کنید و فال خود را بگیرید
+            </p>
+          </div>
+
+          <div class="mt-5 flex items-center gap-1.5 text-xs font-semibold text-yalda-gold">
+            <span>نیت و گرفتن فال</span>
+            <svg class="w-4 h-4 transform group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </div>
+        </button>
+
+      </div>
+    </section>
+
+    <!-- ==================== بخش ۱: ویدیو یلدا ==================== -->
+    <section id="view-video" class="hidden w-full flex-1 flex flex-col view-enter">
+      <!-- نوار بالایی و دکمه بازگشت -->
+      <div class="flex items-center justify-between mb-5">
+        <button
+          type="button"
+          onclick="navigateTo('home')"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl glass-card text-sm font-medium text-rose-100 hover:text-yalda-gold hover:border-yalda-gold/50 transition-all cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+          <span>بازگشت به صفحه اصلی</span>
+        </button>
+
+        <span class="text-xs font-semibold text-yalda-gold bg-yalda-gold/10 px-3 py-1.5 rounded-full border border-yalda-gold/25">
+          🎬 ویدیو یلدا
+        </span>
+      </div>
+
+      <!-- کارت پخش‌کننده ویدیو -->
+      <div class="glass-card rounded-3xl p-4 sm:p-6 mb-5">
+        <h2 id="video-title" class="text-xl sm:text-2xl font-bold text-yalda-goldLight mb-2 text-center">
+          ویدیوی ویژه شب یلدا
+        </h2>
+        <p id="video-subtitle" class="text-xs sm:text-sm text-rose-100/75 text-center mb-5">
+          لحظاتی گرم و خاطره‌انگیز در بلندترین شب سال
+        </p>
+
+        <!-- قاب ویدیو -->
+        <div id="video-wrapper" class="relative w-full aspect-video rounded-2xl overflow-hidden bg-black/80 border-2 border-yalda-gold/35 shadow-2xl">
+          <!-- پخش‌کننده MP4 -->
+          <video
+            id="yalda-video-player"
+            class="w-full h-full object-cover"
+            controls
+            playsinline
+            preload="metadata"
+          >
+            مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
+          </video>
+
+          <!-- پخش‌کننده Iframe (برای آپارات یا یوتیوب) -->
+          <iframe
+            id="yalda-iframe-player"
+            class="hidden w-full h-full border-0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+
+          <!-- پیام خطا در صورت آفلاین بودن یا نامعتبر بودن لینک -->
+          <div id="video-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-yalda-night/90">
+            <div class="text-4xl mb-3">🎥</div>
+            <p class="text-sm text-rose-100 mb-2 font-medium">ویدیو بارگذاری نشد!</p>
+            <p class="text-xs text-rose-200/70">لطفاً اتصال اینترنت را بررسی کنید یا لینک ویدیوی خود را در بخش زیر وارد نمایید.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- بخش تاشو برای تست زنده لینک ویدیوی کاربر -->
+      <details class="glass-card rounded-2xl p-4 text-sm text-rose-100/85">
+        <summary class="cursor-pointer font-medium text-yalda-goldLight flex items-center justify-between list-none">
+          <span>⚙️ تنظیم لینک ویدیوی خودتان (پیش‌نمایش)</span>
+          <span class="text-xs text-rose-200/60">کلیک کنید</span>
+        </summary>
+        <div class="mt-4 pt-4 border-t border-white/10 space-y-3">
+          <p class="text-xs text-rose-200/75 leading-relaxed">
+            برای تست همین الان، لینک مستقیم فایل <strong>MP4</strong> یا لینک <strong>آپارات / یوتیوب (Embed)</strong> خود را وارد کنید. برای ذخیره دائمی، همین لینک را در ابتدای کد (متغیر <code class="text-yalda-gold">CONFIG</code>) قرار دهید.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input
+              id="custom-video-url"
+              type="url"
+              dir="ltr"
+              placeholder="https://example.com/yalda.mp4"
+              class="flex-1 bg-black/40 border border-yalda-gold/30 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-rose-200/40 focus:outline-none focus:border-yalda-gold"
+            />
+            <button
+              type="button"
+              onclick="applyCustomVideo()"
+              class="px-4 py-2.5 rounded-xl bg-yalda-gold text-yalda-night font-bold text-xs hover:bg-yalda-goldLight transition-colors cursor-pointer"
+            >
+              اعمال ویدیو
+            </button>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ==================== بخش ۲: فال حافظ ==================== -->
+    <section id="view-hafez" class="hidden w-full flex-1 flex flex-col view-enter">
+      <!-- نوار بالایی و دکمه بازگشت -->
+      <div class="flex items-center justify-between mb-5">
+        <button
+          type="button"
+          onclick="navigateTo('home')"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl glass-card text-sm font-medium text-rose-100 hover:text-yalda-gold hover:border-yalda-gold/50 transition-all cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+          <span>بازگشت به صفحه اصلی</span>
+        </button>
+
+        <span class="text-xs font-semibold text-yalda-gold bg-yalda-gold/10 px-3 py-1.5 rounded-full border border-yalda-gold/25">
+          ✨ فال حافظ
+        </span>
+      </div>
+
+      <!-- حالت اول: نیت کردن -->
+      <div id="hafez-intro" class="glass-card rounded-3xl p-7 sm:p-10 text-center flex flex-col items-center justify-center my-auto">
+        <div class="w-20 h-20 rounded-full bg-gradient-to-br from-yalda-gold/25 to-yalda-ruby/30 border border-yalda-gold/40 flex items-center justify-center mb-6 shadow-inner">
+          <span class="text-4xl">🕯️</span>
+        </div>
+        <h2 class="font-display text-3xl text-yalda-goldLight mb-3">
+          ای حافظ شیرازی...
+        </h2>
+        <p class="text-rose-100/85 text-sm sm:text-base leading-relaxed max-w-md mb-8">
+          چشم‌هایتان را ببندید، نیت کنید و با آرامش روی دکمه زیر بزنید تا غزل شما از دیوان خواجه شیراز گشوده شود.
+        </p>
+
+        <button
+          type="button"
+          onclick="drawHafezFortune()"
+          class="gold-btn rounded-2xl px-8 py-4 text-base sm:text-lg font-extrabold inline-flex items-center gap-2.5 cursor-pointer"
+        >
+          <span>گرفتن فال حافظ</span>
+          <span class="text-xl">✨</span>
+        </button>
+      </div>
+
+      <!-- حالت میانی: انیمیشن ورق زدن دیوان -->
+      <div id="hafez-shuffling" class="hidden glass-card rounded-3xl p-10 text-center flex flex-col items-center justify-center my-auto">
+        <div class="w-20 h-20 rounded-full bg-yalda-gold/20 border-2 border-yalda-gold flex items-center justify-center mb-5 shuffling-pulse">
+          <span class="text-4xl">📖</span>
+        </div>
+        <p class="text-yalda-goldLight font-bold text-lg mb-1">در حال گشودن دیوان حافظ...</p>
+        <p class="text-xs text-rose-200/70">نیت خود را در دل نگه دارید</p>
+      </div>
+
+      <!-- حالت نهایی: نمایش غزل و تعبیر -->
+      <div id="hafez-result" class="hidden space-y-4">
+        <article class="glass-card rounded-3xl p-5 sm:p-8 relative overflow-hidden">
+          <!-- نوار تزئینی طلایی بالا -->
+          <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-yalda-gold to-transparent opacity-80"></div>
+
+          <!-- عنوان غزل -->
+          <div class="text-center mb-6">
+            <span id="ghazal-number" class="inline-block text-xs font-bold text-yalda-gold bg-yalda-gold/15 border border-yalda-gold/30 px-3.5 py-1 rounded-full mb-2">
+              غزل شماره ۱
+            </span>
+            <h3 class="font-poetry text-2xl sm:text-3xl font-bold text-yalda-goldLight">
+              لسان‌الغیب حافظ شیرازی
+            </h3>
+          </div>
+
+          <!-- ابیات غزل -->
+          <div id="ghazal-verses" class="space-y-3.5 sm:space-y-4 mb-7 font-poetry text-lg sm:text-xl text-rose-50 leading-loose">
+            <!-- ابیات به صورت داینامیک اینجا قرار می‌گیرند -->
+          </div>
+
+          <!-- خط جداکننده -->
+          <div class="flex items-center justify-center gap-3 my-6 opacity-60">
+            <span class="h-px flex-1 bg-gradient-to-l from-yalda-gold to-transparent"></span>
+            <span class="text-yalda-gold text-sm">✦</span>
+            <span class="h-px flex-1 bg-gradient-to-r from-yalda-gold to-transparent"></span>
+          </div>
+
+          <!-- تعبیر فال -->
+          <div class="bg-black/25 border border-yalda-emerald/30 rounded-2xl p-4 sm:p-5">
+            <div class="flex items-center gap-2 text-yalda-emerald font-bold text-sm mb-2">
+              <span>🌿</span>
+              <span>تعبیر فال شما:</span>
+            </div>
+            <p id="ghazal-interpretation" class="text-sm sm:text-base text-rose-100/90 leading-7 text-justify">
+              <!-- تعبیر فال -->
+            </p>
+          </div>
+        </article>
+
+        <!-- دکمه‌های پایین فال -->
+        <div class="grid grid-cols-2 gap-3">
+          <button
+            type="button"
+            onclick="drawHafezFortune()"
+            class="gold-btn rounded-2xl py-3.5 px-4 text-sm sm:text-base font-bold inline-flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span>🔄</span>
+            <span>فال مجدد</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="copyCurrentFortune()"
+            class="glass-card hover:border-yalda-gold/60 rounded-2xl py-3.5 px-4 text-sm sm:text-base font-bold text-yalda-goldLight inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
+          >
+            <span>📋</span>
+            <span>کپی کردن فال</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- فوتر ظریف -->
+    <footer class="w-full text-center mt-8 pt-4 border-t border-white/10 text-xs text-rose-200/50">
+      ساخته شده با ❤️ برای شب یلدا
+    </footer>
+  </main>
+
+  <!-- اعلان (Toast) برای کپی شدن فال یا پیام‌ها -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-yalda-emerald text-yalda-night font-bold text-sm shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-3"
+  >
+    فال کپی شد! ✨
+  </div>
+
+  <!-- ==================== اسکریپت اصلی ==================== -->
+  <script>
+    /**
+     * =========================================================================
+     * تنظیمات اصلی ویدیو (CONFIG)
+     * برای قرار دادن فیلم یلدای خودتان، فقط کافی است مقادیر زیر را تغییر دهید:
+     * - اگر لینک مستقیم MP4 دارید: videoType را روی 'mp4' بگذارید.
+     * - اگر لینک Embed آپارات یا یوتیوب دارید: videoType را روی 'iframe' بگذارید.
+     * =========================================================================
+     */
+    const CONFIG = {
+      videoType: 'mp4', // 'mp4' یا 'iframe'
+      videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4',
+      videoTitle: 'ویدیوی ویژه شب یلدا 🍉',
+      videoSubtitle: 'لحظاتی گرم و خاطره‌انگیز در بلندترین شب سال',
+    };
+
+    /**
+     * مجموعه ۱۵ غزل اصیل و مشهور حافظ شیرازی همراه با تعبیر
+     */
+    const HAFEZ_GHAZALS = [
+      {
+        number: 'غزل شماره ۱',
+        verses: [
+          ['الا یا ایها الساقی ادر کاسا و ناولها', 'که عشق آسان نمود اول ولی افتاد مشکل‌ها'],
+          ['به بوی نافه‌ای کاخر صبا زان طره بگشاید', 'ز تاب جعد مشکینش چه خون افتاد در دل‌ها'],
+          ['مرا در منزل جانان چه امن عیش چون هر دم', 'جرس فریاد می‌دارد که بربندید محمل‌ها'],
+          ['شب تاریک و بیم موج و گردابی چنین هایل', 'کجا دانند حال ما سبکباران ساحل‌ها'],
+          ['حضوری گر همی‌خواهی از او غایب مشو حافظ', 'متی ما تلق من تهوی دع الدنیا و اهملها'],
+        ],
+        interpretation:
+          'در آغاز راه ممکن است با سختی‌ها و موانعی روبه‌رو شوید، اما اگر با صبر، توکل و پشتکار ادامه دهید، به مقصود دلخواه خود خواهید رسید. از دلسردی بپرهیزید که پایان این مسیر روشنایی و کامیابی است.',
+      },
+      {
+        number: 'غزل شماره ۳',
+        verses: [
+          ['اگر آن ترک شیرازی به دست آرد دل ما را', 'به خال هندویش بخشم سمرقند و بخارا را'],
+          ['بده ساقی می باقی که در جنت نخواهی یافت', 'کنار آب رکن‌آباد و گلگشت مصلا را'],
+          ['فغان کاین لولیان شوخ شیرین‌کار شهرآشوب', 'چنان بردند صبر از دل که ترکان خوان یغما را'],
+          ['حدیث از مطرب و می گو و راز دهر کمتر جو', 'که کس نگشود و نگشاید به حکمت این معما را'],
+          ['غزل گفتی و در سفتی بیا و خوش بخوان حافظ', 'که بر نظم تو افشاند فلک عقد ثریا را'],
+        ],
+        interpretation:
+          'بخت و اقبال با شما همراه است و فرصتی ارزشمند در پیش دارید. از لحظه‌های اکنون لذت ببرید و با سخاوت و مهربانی با اطرافیان رفتار کنید؛ شادی و خوش‌خبری در راه است.',
+      },
+      {
+        number: 'غزل شماره ۸',
+        verses: [
+          ['ساقیا برخیز و درده جام را', 'خاک بر سر کن غم ایام را'],
+          ['ساغر می بر کفم نه تا ز بر', 'برکشم این دلق ازرق‌فام را'],
+          ['گر چه بدنامیست نزد عاقلان', 'ما نمی‌خواهیم ننگ و نام را'],
+          ['باده درده چند از این باد غرور', 'خاک بر سر نفس نافرجام را'],
+          ['بگذر از نام و نگین و جاه و مال', 'تا به دست آری دل آرام را'],
+        ],
+        interpretation:
+          'وقت آن رسیده که غم‌ها و نگرانی‌های گذشته را کنار بگذارید و با روحیه‌ای تازه به استقبال روزهای پیش رو بروید. آرامش درونی شما مهم‌تر از قضاوت دیگران است.',
+      },
+      {
+        number: 'غزل شماره ۲۲',
+        verses: [
+          ['چو بشنوی سخن اهل دل مگو که خطاست', 'سخن‌شناس نه‌ای جان من خطا این جاست'],
+          ['سرم به دنیی و عقبی فرو نمی‌آید', 'تبارک الله از این فتنه‌ها که در سر ماست'],
+          ['در اندرون من خسته دل ندانم کیست', 'که من خموشم و او در فغان و در غوغاست'],
+          ['از آن به دیر مغانم عزیز می‌دارند', 'که آتشی که نمیرد همیشه در دل ماست'],
+          ['چه ساز بود که در پرده می‌زد آن مطرب', 'که رفت عمر و هنوزم دماغ پر ز هواست'],
+        ],
+        interpretation:
+          'به نصیحت افراد دلسوز و باتجربه گوش فرا دهید و با شتابزدگی تصمیم نگیرید. در دل شما اشتیاق و انگیزه‌ای بزرگ نهفته است که اگر درست هدایت شود، به موفقیت چشمگیری می‌انجامد.',
+      },
+      {
+        number: 'غزل شماره ۸۱',
+        verses: [
+          ['صبحدم مرغ چمن با گل نوخاسته گفت', 'ناز کم کن که در این باغ بسی چون تو شکفت'],
+          ['گل بخندید که از راست نرنجیم ولی', 'هیچ عاشق سخن سخت به معشوق نگفت'],
+          ['گر طمع داری از آن جام مرصع می لعل', 'ای بسا در که به نوک مژه‌ات باید سفت'],
+          ['تا ابد بوی محبت به مشامش نرسد', 'هر که خاک در میخانه به رخساره نرفت'],
+          ['چند صبح است که حافظ به امیدت بیدار', 'دیده بر ره نهد و با غم هجران خفت'],
+        ],
+        interpretation:
+          'با فروتنی و نرم‌خویی دل‌ها را به دست آورید. برای رسیدن به خواسته‌ای که در سر دارید، تلاش و صبر لازم است؛ اما نتیجه آن بسیار شیرین و ماندگار خواهد بود.',
+      },
+      {
+        number: 'غزل شماره ۱۴۲',
+        verses: [
+          ['در ازل پرتو حسنت ز تجلی دم زد', 'عشق پیدا شد و آتش به همه عالم زد'],
+          ['جلوه‌ای کرد رخت دید ملک عشق نداشت', 'عین آتش شد از این غیرت و بر آدم زد'],
+          ['عقل می‌خواست کز آن شعله چراغ افروزد', 'برق غیرت بدرخشید و جهان برهم زد'],
+          ['مدعی خواست که آید به تماشاگه راز', 'دست غیب آمد و بر سینه نامحرم زد'],
+          ['نام حافظ رقم نیک پذیرفت ولی', 'پیش رندان رقم سود و زیان این هم زد'],
+        ],
+        interpretation:
+          'عشق و محبت خالصانه راهگشای کار شماست. در انجام نیت خود با صداقت پیش بروید و راز دل خود را تنها با افراد امین در میان بگذارید؛ امداد غیبی همراه شماست.',
+      },
+      {
+        number: 'غزل شماره ۱۵۵',
+        verses: [
+          ['دوش دیدم که ملایک در میخانه زدند', 'گل آدم بسرشتند و به پیمانه زدند'],
+          ['ساکنان حرم ستر و عفاف ملکوت', 'با من راه‌نشین باده مستانه زدند'],
+          ['آسمان بار امانت نتوانست کشید', 'قرعه کار به نام من دیوانه زدند'],
+          ['شکر ایزد که میان من و او صلح افتاد', 'صوفیان رقص‌کنان ساغر شکرانه زدند'],
+          ['آتش آن نیست که از شعله او خندد شمع', 'آتش آن است که در خرمن پروانه زدند'],
+        ],
+        interpretation:
+          'مژده صلح، آشتی و گشایش در کارها! مسئولیت مهمی به شما سپرده می‌شود که از عهده آن به خوبی برخواهید آمد. شکرگزار نعمت‌های زندگی باشید که برکت بیشتری در راه است.',
+      },
+      {
+        number: 'غزل شماره ۱۷۲',
+        verses: [
+          ['سحرم دولت بیدار به بالین آمد', 'گفت برخیز که آن خسرو شیرین آمد'],
+          ['قدحی درکش و سرخوش به تماشا بخرام', 'تا ببینی که نگارت به چه آیین آمد'],
+          ['مژدگانی بده ای خلوتی نافه‌گشای', 'که ز صحرای ختن آهوی مشکین آمد'],
+          ['گریه آبی به رخ سوختگان بازآورد', 'ناله فریادرس عاشق مسکین آمد'],
+          ['مرغ دل باز هوادار کمان‌ابروییست', 'ای کبوتر نگران باش که شاهین آمد'],
+        ],
+        interpretation:
+          'بخت و دولت به شما روی آورده است! خبر خوشی در راه است که غم و دلتنگی را از چهره‌تان می‌زداید. هوشیار باشید و این فرصت طلایی را از دست ندهید.',
+      },
+      {
+        number: 'غزل شماره ۲۵۵',
+        verses: [
+          ['یوسف گمگشته بازآید به کنعان غم مخور', 'کلبه احزان شود روزی گلستان غم مخور'],
+          ['ای دل غمدیده حالت به شود دل بد مکن', 'وین سر شوریده بازآید به سامان غم مخور'],
+          ['دور گردون گر دو روزی بر مراد ما نرفت', 'دائما یکسان نباشد حال دوران غم مخور'],
+          ['هان مشو نومید چون واقف نه‌ای از سر غیب', 'باشد اندر پرده بازی‌های پنهان غم مخور'],
+          ['حافظا در کنج فقر و خلوت شب‌های تار', 'تا بود وردت دعا و درس قرآن غم مخور'],
+        ],
+        interpretation:
+          'بهترین نوید امید و آرامش! اگر دلتنگ کسی هستید یا در انتظار گشایشی به سر می‌برید، بدانید که روزگار به مراد شما خواهد چرخید. ناامیدی را از خود دور کنید که روزهای روشن نزدیک است.',
+      },
+      {
+        number: 'غزل شماره ۲۶۸',
+        verses: [
+          ['مزرع سبز فلک دیدم و داس مه نو', 'یادم از کشته خویش آمد و هنگام درو'],
+          ['گفتم ای بخت بخفتیدی و خورشید دمید', 'گفت با این همه از سابقه نومید مشو'],
+          ['گر روی پاک و مجرد چو مسیحا به فلک', 'از چراغ تو به خورشید رسد صد پرتو'],
+          ['تکیه بر اختر شب‌دزد مکن کاین عیار', 'تاج کاووس ببرد و کمر کیخسرو'],
+          ['آسمان گو مفروش این عظمت کاندر عشق', 'خرمن مه به جوی خوشه پروین به دو جو'],
+        ],
+        interpretation:
+          'زمان برداشت نتیجه تلاش‌های گذشته فرا رسیده است. هر آنچه کاشته‌اید، اکنون ثمر می‌دهد. به توانایی‌های خود ایمان داشته باشید و با نیت پاک قدم بردارید.',
+      },
+      {
+        number: 'غزل شماره ۳۱۵',
+        verses: [
+          ['ای پادشه خوبان داد از غم تنهایی', 'دل بی تو به جان آمد وقت است که بازآیی'],
+          ['دائم گل این بستان شاداب نمی‌ماند', 'دریاب ضعیفان را در وقت توانایی'],
+          ['مشتاقی و مهجوری دور از تو چنانم کرد', 'کز دست بخواهد شد پایاب شکیبایی'],
+          ['در دایره قسمت ما نقطه تسلیمیم', 'لطف آن چه تو اندیشی حکم آن چه تو فرمایی'],
+          ['ساقی چمن گل را بی روی تو رنگی نیست', 'شمشاد خرامان کن تا باغ بیارایی'],
+        ],
+        interpretation:
+          'دوران انتظار و تنهایی رو به پایان است. قدر لحظه‌های خوش زندگی و عزیزانتان را بدانید و در توانمندی، دستگیر دیگران باشید که خیر آن به خودتان بازمی‌گردد.',
+      },
+      {
+        number: 'غزل شماره ۳۵۴',
+        verses: [
+          ['بیا تا گل برافشانیم و می در ساغر اندازیم', 'فلک را سقف بشکافیم و طرحی نو دراندازیم'],
+          ['اگر غم لشکر انگیزد که خون عاشقان ریزد', 'من و ساقی به هم تازیم و بنیادش براندازیم'],
+          ['شراب ارغوانی را گلاب اندر قدح ریزیم', 'نسیم عطرگردان را شکر در مجمر اندازیم'],
+          ['یکی از عقل می‌لافد یکی طامات می‌بافد', 'بیا کاین داوری‌ها را به پیش داور اندازیم'],
+          ['سخن‌دانی و خوش‌خوانی نمی‌ورزند در شیراز', 'بیا حافظ که تا خود را به ملکی دیگر اندازیم'],
+        ],
+        interpretation:
+          'زمان تحول، نوآوری و شروعی تازه است! با شجاعت و امید، طرحی نو در زندگی خود بیندازید و از تغییرات مثبت نترسید. همکاری با دوستان همدل، پیروزی شما را قطعی می‌کند.',
+      },
+      {
+        number: 'غزل شماره ۴۱۰',
+        verses: [
+          ['مژده ای دل که مسیحا نفسی می‌آید', 'که ز انفاس خوشش بوی کسی می‌آید'],
+          ['از غم هجر مکن ناله و فریاد که دوش', 'زده‌ام فالی و فریادرسی می‌آید'],
+          ['زآتش وادی ایمن نه منم خرم و بس', 'موسی آن جا به امید قبسی می‌آید'],
+          ['هیچ کس نیست که درکوی تواش کاری نیست', 'هر کس آن جا به طریق هوسی می‌آید'],
+          ['کس ندانست که منزلگه معشوق کجاست', 'این قدر هست که بانگ جرسی می‌آید'],
+        ],
+        interpretation:
+          'مژده‌ای بسیار خوش در راه است! فردی خیرخواه یا فرصتی غیرمنتظره به یاری شما می‌آید و گره از کارتان می‌گشاید. دل‌خوش باشید که نشانه‌های موفقیت نزدیک است.',
+      },
+      {
+        number: 'غزل شماره ۴۳۹',
+        verses: [
+          ['شب وصل است و طی شد نامه هجر', 'سلام فیه حتی مطلع الفجر'],
+          ['دلا در عاشقی ثابت‌قدم باش', 'که در این ره نباشد کار بی‌اجر'],
+          ['من از رندی نخواهم کرد توبه', 'و لو آذیتنی بالهجر و الحجر'],
+          ['برآی ای صبح روشن‌دل خدا را', 'که بس تاریک می‌بینم شب هجر'],
+          ['دلم رفت و ندیدم روی دلدار', 'فغان از این تطاول آه از این زجر'],
+        ],
+        interpretation:
+          'سختی‌ها و دوری‌ها به پایان می‌رسد و روشنایی صبح امید می‌دمد. در راهی که انتخاب کرده‌اید ثابت‌قدم بمانید، زیرا هیچ تلاشی بی‌نتیجه نخواهد ماند.',
+      },
+      {
+        number: 'غزل شماره ۴۸۶',
+        verses: [
+          ['درخت دوستی بنشان که کام دل به بار آرد', 'نهال دشمنی برکن که رنج بی‌شمار آرد'],
+          ['چو مهمان خراباتی به عزت باش با رندان', 'که درد سر کشی جانا گرت مستی خمار آرد'],
+          ['شب صحبت غنیمت دان که بعد از روزگار ما', 'بسی گردش کند گردون بسی لیل و نهار آرد'],
+          ['عماری‌دار لیلی را که مهد ماه در حکم است', 'خدا را در دل اندازش که بر مجنون گذار آرد'],
+          ['بهار عمر خواه ای دل وگرنه این چمن هر سال', 'چو نسرین صد گل آرد بار و چون بلبل هزار آرد'],
+        ],
+        interpretation:
+          'دوستی، محبت و همدلی کلید سعادت شماست. کینه‌ها را کنار بگذارید و قدر لحظه‌های باهم بودن را بدانید؛ درختی که با مهر می‌کارید، میوه‌ای شیرین به بار خواهد آورد.',
+      },
+    ];
+
+    // وضعیت برنامه
+    let lastGhazalIndex = -1;
+    let currentGhazal = null;
+    let toastTimeout = null;
+
+    /**
+     * تولید ستاره‌های درخشان در پس‌زمینه
+     */
+    function createStars() {
+      const container = document.getElementById('stars-container');
+      const starCount = 32;
+      for (let i = 0; i < starCount; i++) {
+        const star = document.createElement('span');
+        star.className = 'star';
+        const size = Math.random() * 2.8 + 1.2;
+        star.style.width = `${size}px`;
+        star.style.height = `${size}px`;
+        star.style.top = `${Math.random() * 100}%`;
+        star.style.left = `${Math.random() * 100}%`;
+        star.style.setProperty('--dur', `${(Math.random() * 3 + 2.5).toFixed(1)}s`);
+        star.style.setProperty('--delay', `${(Math.random() * 4).toFixed(1)}s`);
+        container.appendChild(star);
+      }
+    }
+
+    /**
+     * جابه‌جایی بین صفحات (خانه، ویدیو، فال حافظ)
+     */
+    function navigateTo(viewName) {
+      const views = ['home', 'video', 'hafez'];
+      const videoPlayer = document.getElementById('yalda-video-player');
+      const iframePlayer = document.getElementById('yalda-iframe-player');
+
+      // متوقف کردن ویدیو هنگام خروج از صفحه ویدیو
+      if (viewName !== 'video') {
+        if (videoPlayer && !videoPlayer.paused) {
+          videoPlayer.pause();
+        }
+        if (iframePlayer && !iframePlayer.classList.contains('hidden')) {
+          const currentSrc = iframePlayer.src;
+          iframePlayer.src = '';
+          iframePlayer.dataset.savedSrc = currentSrc;
+        }
+      } else {
+        // بازگرداندن iframe در صورت بازگشت به صفحه ویدیو
+        if (iframePlayer && !iframePlayer.classList.contains('hidden') && !iframePlayer.src && iframePlayer.dataset.savedSrc) {
+          iframePlayer.src = iframePlayer.dataset.savedSrc;
+        }
+      }
+
+      views.forEach((v) => {
+        const el = document.getElementById(`view-${v}`);
+        if (v === viewName) {
+          el.classList.remove('hidden');
+          el.classList.remove('view-enter');
+          void el.offsetWidth; // ریست انیمیشن
+          el.classList.add('view-enter');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * راه‌اندازی پخش‌کننده ویدیو بر اساس CONFIG
+     */
+    function initVideoPlayer(type, url) {
+      const videoEl = document.getElementById('yalda-video-player');
+      const iframeEl = document.getElementById('yalda-iframe-player');
+      const fallbackEl = document.getElementById('video-fallback');
+
+      document.getElementById('video-title').textContent = CONFIG.videoTitle;
+      document.getElementById('video-subtitle').textContent = CONFIG.videoSubtitle;
+
+      fallbackEl.classList.add('hidden');
+
+      if (type === 'iframe') {
+        videoEl.pause();
+        videoEl.classList.add('hidden');
+        iframeEl.classList.remove('hidden');
+        iframeEl.src = url;
+      } else {
+        iframeEl.src = '';
+        iframeEl.classList.add('hidden');
+        videoEl.classList.remove('hidden');
+        videoEl.src = url;
+        videoEl.load();
+      }
+
+      videoEl.onerror = () => {
+        fallbackEl.classList.remove('hidden');
+      };
+    }
+
+    /**
+     * اعمال لینک ویدیوی دلخواه کاربر برای پیش‌نمایش زنده
+     */
+    function applyCustomVideo() {
+      const input = document.getElementById('custom-video-url');
+      const url = input.value.trim();
+
+      if (!url) {
+        showToast('لطفاً یک لینک معتبر وارد کنید', true);
+        return;
+      }
+
+      // تشخیص خودکار لینک آپارات یا یوتیوب برای iframe
+      const isEmbed =
+        url.includes('aparat.com') ||
+        url.includes('youtube.com') ||
+        url.includes('youtu.be');
+
+      let finalUrl = url;
+      if (url.includes('youtube.com/watch?v=')) {
+        const id = new URL(url).searchParams.get('v');
+        if (id) finalUrl = `https://www.youtube.com/embed/${id}`;
+      } else if (url.includes('youtu.be/')) {
+        const id = url.split('youtu.be/')[1].split('?')[0];
+        if (id) finalUrl = `https://www.youtube.com/embed/${id}`;
+      }
+
+      initVideoPlayer(isEmbed ? 'iframe' : 'mp4', finalUrl);
+      showToast('ویدیو با موفقیت بارگذاری شد 🎬');
+    }
+
+    /**
+     * گرفتن فال حافظ به صورت تصادفی (بدون تکرار متوالی)
+     */
+    function drawHafezFortune() {
+      const introEl = document.getElementById('hafez-intro');
+      const shufflingEl = document.getElementById('hafez-shuffling');
+      const resultEl = document.getElementById('hafez-result');
+
+      introEl.classList.add('hidden');
+      resultEl.classList.add('hidden');
+      shufflingEl.classList.remove('hidden');
+
+      // انتخاب تصادفی غزل بدون تکرار غزل قبلی
+      let randomIndex;
+      do {
+        randomIndex = Math.floor(Math.random() * HAFEZ_GHAZALS.length);
+      } while (randomIndex === lastGhazalIndex && HAFEZ_GHAZALS.length > 1);
+
+      lastGhazalIndex = randomIndex;
+      currentGhazal = HAFEZ_GHAZALS[randomIndex];
+
+      // نمایش انیمیشن ورق زدن به مدت ۰.۷ ثانیه
+      setTimeout(() => {
+        renderGhazal(currentGhazal);
+        shufflingEl.classList.add('hidden');
+        resultEl.classList.remove('hidden');
+        resultEl.classList.remove('view-enter');
+        void resultEl.offsetWidth;
+        resultEl.classList.add('view-enter');
+      }, 700);
+    }
+
+    /**
+     * رندر کردن ابیات و تعبیر غزل انتخاب شده
+     */
+    function renderGhazal(ghazal) {
+      document.getElementById('ghazal-number').textContent = ghazal.number;
+      document.getElementById('ghazal-interpretation').textContent = ghazal.interpretation;
+
+      const versesContainer = document.getElementById('ghazal-verses');
+      versesContainer.innerHTML = '';
+
+      ghazal.verses.forEach(([hemistich1, hemistich2]) => {
+        const row = document.createElement('div');
+        row.className = 'grid grid-cols-1 sm:grid-cols-2 gap-1 sm:gap-6 text-center bg-white/[0.03] rounded-xl py-2.5 px-3 border border-white/[0.04]';
+
+        const p1 = document.createElement('p');
+        p1.textContent = hemistich1;
+
+        const p2 = document.createElement('p');
+        p2.textContent = hemistich2;
+
+        row.appendChild(p1);
+        row.appendChild(p2);
+        versesContainer.appendChild(row);
+      });
+    }
+
+    /**
+     * کپی کردن متن فال حافظ در کلیپ‌بورد
+     */
+    function copyCurrentFortune() {
+      if (!currentGhazal) return;
+
+      const versesText = currentGhazal.verses
+        .map(([h1, h2]) => `${h1}\n${h2}`)
+        .join('\n\n');
+
+      const fullText = `🍉 فال حافظ شب یلدا (${currentGhazal.number})\n\n${versesText}\n\n🌿 تعبیر فال:\n${currentGhazal.interpretation}`;
+
+      // استفاده از execCommand برای سازگاری کامل در iFrame و مرورگرهای موبایل
+      const textarea = document.createElement('textarea');
+      textarea.value = fullText;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+
+      try {
+        document.execCommand('copy');
+        showToast('فال کپی شد! ✨');
+      } catch (err) {
+        showToast('امکان کپی خودکار وجود نداشت', true);
+      }
+
+      document.body.removeChild(textarea);
+    }
+
+    /**
+     * نمایش اعلان (Toast)
+     */
+    function showToast(message, isError = false) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('bg-yalda-emerald', 'bg-yalda-ruby', 'text-yalda-night', 'text-white');
+
+      if (isError) {
+        toast.classList.add('bg-yalda-ruby', 'text-white');
+      } else {
+        toast.classList.add('bg-yalda-emerald', 'text-yalda-night');
+      }
+
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2400);
+    }
+
+    // اجرای اولیه هنگام بارگذاری صفحه
+    window.addEventListener('DOMContentLoaded', () => {
+      createStars();
+      initVideoPlayer(CONFIG.videoType, CONFIG.videoUrl);
+    });
+  </script>
+</body>
+</html>
